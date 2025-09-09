@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Embedding Generator</title>
+  <link rel="stylesheet" href="index.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+      }
+    }
+  </script>
+  <script type="module" src="index.tsx"></script>
+</head>
+<body>
+  <main>
+    <h1>Text Embedding Generator</h1>
+    <div class="controls">
+      <label for="model-select">Choose an embedding model:</label>
+      <select id="model-select" aria-label="Embedding model selector"></select>
+      <label for="text-input">Enter text to embed:</label>
+      <textarea id="text-input" rows="4" placeholder="e.g., The quick brown fox jumps over the lazy dog."></textarea>
+      <button id="generate-button">Generate Embedding</button>
+    </div>
+    
+    <div class="output-container">
+      <div class="output-header">
+        <h2>Output</h2>
+        <button id="add-to-db-button" disabled>Add to Vector DB</button>
+      </div>
+      <pre id="output" aria-live="polite"></pre>
+    </div>
+
+    <div class="db-container">
+        <h2>Vector Database</h2>
+        
+        <div class="document-loader">
+            <h3>Add Document (.txt)</h3>
+            <div class="file-input-container">
+              <input type="file" id="file-input" accept=".txt">
+              <button id="process-file-button">Process and Add to DB</button>
+            </div>
+            <p id="file-status" class="status-message" aria-live="polite"></p>
+        </div>
+
+        <div class="db-controls">
+            <label for="query-input">Query the database:</label>
+            <textarea id="query-input" rows="2" placeholder="Enter text to find similar entries..."></textarea>
+            <button id="query-button" disabled>Query DB</button>
+        </div>
+        <h3>Query Results</h3>
+        <div id="query-results" aria-live="polite">
+            <p>Query results will appear here.</p>
+        </div>
+
+        <div class="db-header">
+            <h3>Database Contents (<span id="db-count">0</span> items)</h3>
+            <div class="db-actions">
+                <button id="export-db-button">Export DB</button>
+                <label for="import-db-input" class="button-like-label">Import DB</label>
+                <input type="file" id="import-db-input" accept=".json" style="display: none;">
+                <button id="clear-db-button">Clear Database</button>
+            </div>
+        </div>
+        <ul id="db-contents">
+            <li>Database is empty.</li>
+        </ul>
+    </div>
+
+    <div class="rag-container">
+      <h2>Conversational RAG Agent</h2>
+
+      <div class="rag-settings">
+        <div class="setting-item">
+          <label for="top-k-slider">Top K: <span id="top-k-value">3</span></label>
+          <input type="range" id="top-k-slider" min="1" max="10" value="3" step="1">
+        </div>
+        <div class="setting-item">
+          <label for="threshold-slider">Similarity Threshold: <span id="threshold-value">0.00</span></label>
+          <input type="range" id="threshold-slider" min="0" max="1" value="0" step="0.01">
+        </div>
+      </div>
+
+      <div id="chat-container">
+        <div id="chat-history">
+          <div class="chat-message model-message">
+            <p>Hello! I'm a RAG agent. Ask me anything about the contents of your vector database.</p>
+          </div>
+        </div>
+        <div id="rag-chat-controls">
+          <textarea id="chat-input" rows="2" placeholder="Enter your message..." aria-label="Chat input"></textarea>
+          <button id="chat-send-button" disabled>Send</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
